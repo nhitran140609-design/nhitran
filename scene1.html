@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Màn 1: Hội Thề Lũng Nhai</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* CSS riêng cho màn hội thoại */
+        .scene-bg { position: absolute; width: 100%; height: 100%; object-fit: cover; z-index: -1; filter: brightness(0.6); }
+        .dialogue-wrapper { position: absolute; bottom: 5%; left: 10%; width: 80%; background: rgba(10,10,15,0.9); border: 2px solid var(--gold); border-radius: 10px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); cursor: pointer; }
+        .speaker-name { position: absolute; top: -20px; left: 30px; background: var(--gold); color: #000; padding: 5px 20px; font-weight: bold; font-size: 1.2rem; text-transform: uppercase; border-radius: 5px; }
+        .dialogue-text { font-size: 1.5rem; line-height: 1.6; font-style: italic; }
+        .click-hint { position: absolute; bottom: 10px; right: 20px; color: var(--gold); font-size: 1rem; animation: blink 1s infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+        .fade-overlay { position: absolute; width: 100%; height: 100%; background: black; z-index: 100; transition: opacity 2s; pointer-events: none; }
+    </style>
+</head>
+<body>
+    <div id="fade" class="fade-overlay"></div>
+    
+    <video class="scene-bg" loop muted autoplay playsinline>
+        <source src="http://googleusercontent.com/generated_video_content/13812014572534874908" type="video/mp4">
+    </video>
+
+    <button class="btn-back" style="position: absolute; top: 20px; left: 20px;" onclick="window.location.href='../index.html'">⬅ RÚT VỀ BẢN ĐỒ</button>
+
+    <div class="dialogue-wrapper" onclick="nextLine()">
+        <div class="speaker-name" id="speaker">Hệ Thống</div>
+        <div class="dialogue-text" id="text">Năm 1418, Rừng núi Lam Sơn chìm trong bóng tối...</div>
+        <div class="click-hint">▼ Click để tiếp tục</div>
+    </div>
+
+    <script>
+        const STORY = [
+            { speaker: "Hệ Thống", text: "Năm 1418, Rừng núi Lam Sơn chìm trong bóng tối của giặc Minh tàn bạo." },
+            { speaker: "Lê Lợi", text: "Hỡi trời cao đất dày! Giặc Minh nướng dân đen trên ngọn lửa hung tàn. Ta dẫu tài hèn sức mọn, há có thể khoanh tay đứng nhìn?" },
+            { speaker: "Các Tướng Lĩnh", text: "Chúa công! Chúng tôi nguyện uống máu ăn thề. Dù phải chết cũng quyết không làm nô lệ cho giặc Ngô!" },
+            { speaker: "Lê Lợi", text: "Tốt lắm! Hôm nay tại Lũng Nhai này, ta xưng Bình Định Vương, dựng cờ nghĩa. Ngọn lửa này sẽ thiêu rụi quân xâm lược!" },
+            { speaker: "Hệ Thống", text: "[NHIỆM VỤ HOÀN THÀNH] - Đã mở khóa Màn 2: Về Chí Linh Lần Thứ Nhất." }
+        ];
+
+        let currentLine = 0;
+        
+        window.onload = () => {
+            setTimeout(() => document.getElementById('fade').style.opacity = '0', 500);
+            updateDialogue();
+        };
+
+        function updateDialogue() {
+            document.getElementById('speaker').innerText = STORY[currentLine].speaker;
+            document.getElementById('text').innerText = STORY[currentLine].text;
+            document.getElementById('speaker').style.background = (STORY[currentLine].speaker === 'Lê Lợi') ? 'var(--gold)' : '#ccc';
+        }
+
+        function nextLine() {
+            currentLine++;
+            if(currentLine < STORY.length) {
+                updateDialogue();
+            } else {
+                document.getElementById('fade').style.opacity = '1';
+                setTimeout(() => window.location.href = 'scene2.html', 1500); // Tự động chuyển qua Scene 2
+            }
+        }
+    </script>
+</body>
+</html>

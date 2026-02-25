@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ĐẠI VIỆT - HUYỀN THOẠI LAM SƠN</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div id="main-menu" class="screen active">
+        <div class="menu-content">
+            <h1 class="game-title">ĐẠI VIỆT</h1>
+            <h2 class="game-subtitle">HUYỀN THOẠI LAM SƠN</h2>
+            
+            <div class="menu-buttons">
+                <button class="btn-main" onclick="GameEngine.showScreen('map-screen')">🔥 KHỞI NGHĨA (CHƠI MỚI)</button>
+                <button class="btn-main" onclick="GameEngine.showScreen('codex-screen')">📜 BÁCH KHOA KHÍ TÀI</button>
+                <button class="btn-main" onclick="alert('Tính năng tải game đang được phát triển!')">💾 TẢI GAME</button>
+            </div>
+            
+            <div class="version-info">Phiên bản 1.0 - Bản quyền thiết kế của bạn</div>
+        </div>
+        <div class="menu-bg-overlay"></div>
+    </div>
+
+    <div id="map-screen" class="screen hidden">
+        <div class="top-bar">
+            <button class="btn-back" onclick="GameEngine.showScreen('main-menu')">⬅ QUAY LẠI MENU</button>
+            <div class="timeline-display">NĂM 1418 - 1428</div>
+        </div>
+
+        <div id="vietnam-map">
+            <div id="campaign-nodes-container"></div>
+        </div>
+
+        <div id="mission-briefing" class="hidden">
+            <h3 id="briefing-title">Tên Trận Đánh</h3>
+            <p id="briefing-desc">Cốt truyện tóm tắt sẽ hiện ở đây...</p>
+            <button id="btn-enter-battle" class="btn-action">VÀO TRẬN CHIẾN</button>
+            <button class="btn-close" onclick="document.getElementById('mission-briefing').classList.add('hidden')">Đóng</button>
+        </div>
+    </div>
+
+    <div id="codex-screen" class="screen hidden">
+        <div class="top-bar">
+            <button class="btn-back" onclick="GameEngine.showScreen('main-menu')">⬅ QUAY LẠI MENU</button>
+            <h2>BÁCH KHOA TOÀN THƯ ĐẠI VIỆT</h2>
+        </div>
+
+        <div class="codex-layout">
+            <div class="codex-sidebar" id="codex-list">
+                </div>
+
+            <div class="codex-viewer">
+                <div class="model-3d-wrapper">
+                    <div id="codex-model" class="rotating-model">🛡️</div>
+                </div>
+                <div class="codex-info">
+                    <h3 id="codex-title">Chọn một khí tài</h3>
+                    <div id="codex-desc">Thông số kỹ thuật, lịch sử và cách sử dụng trong thực chiến sẽ hiển thị tại đây.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/engine.js"></script>
+</body>
+</html>
